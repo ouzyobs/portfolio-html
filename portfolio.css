@@ -1,0 +1,672 @@
+/* Reset général : supprime les marges et paddings par défaut des éléments */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", serif;
+  line-height: 1.6;
+  font-size: 20px;
+}
+
+body {
+  color: #e0e0e0;                /* Texte clair pour mode sombre */
+  background-color: #1c1c1c;     /* Fond sombre global */
+  display: flex;
+  flex-direction: column;
+  font-size: 1rem;
+}
+
+main {
+  flex: 1;
+  background-image: url('myback.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+html, body {
+  height: 100%;                  /* Nécessaire pour le footer collé */
+}
+
+a {
+  text-decoration: none;         /* Supprime le soulignement */
+  color: inherit;                /* Hérite de la couleur du parent */
+}
+
+/* HEADER */
+header {
+  position: sticky;              /* Fixe le header en haut */
+  top: 0;
+  display: flex;
+  justify-content: space-between;/* Logo à gauche, nav à droite */
+  align-items: center;
+  padding: 20px 40px;
+  background: #010101;          /* Fond sombre */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+  z-index: 1000;                /* Passe au-dessus du contenu */
+}
+
+/* Liste des liens de navigation */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  list-style-type: none;
+}
+
+.nav-links a, .logo a {
+  transition: color 0.2s ease;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nav-links a:hover, .logo a:hover {
+  background: linear-gradient(45deg, #023a60, #f474be);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* ACCUEIL */
+.home {
+  min-height: 85vh;             /* S'adapte mieux avec le sticky header */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       /* Centre verticalement */
+  align-items: center;           /* Centre horizontalement */
+  text-align: center;
+  color: #ff6b6b;
+  padding: 60px 40px;            /* Cohérent avec les autres sections */
+  animation: fadeIn 2.5s ease-in-out;
+}
+
+.home p {
+  color: #21D4FD;
+}
+
+.home1 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;       
+  align-items: center;           
+  text-align: center;
+  color: white;
+  padding: 60px 40px;
+}
+
+.home1 .btn {
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  padding: 10px 20px;
+  border-radius: 5px;
+}
+
+.veille {
+  padding: 60px 40px;
+  color: #21D4FD;
+  animation: fadeIn 2.5s ease-in-out;
+}
+.veille p,
+.veille li {
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+
+.home h1 {
+  font-size: 30px;
+  margin-bottom: 15px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+}
+
+/* Effet sur le titre principal au survol */
+.home h1:hover {
+  font-size: 42px;
+  background: linear-gradient(45deg, #023a60, #f474be);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  cursor: pointer;
+  transform: rotate(-5deg);
+}
+
+/* Bouton principal (accueil) */
+.home .btn {
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  padding: 10px 20px;
+  border-radius: 5px;
+  margin: 35px;
+}
+
+/* Style général des boutons */
+.btn {
+  font-size: 16px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.home .btn:hover, .home1 .btn:hover {
+  background: linear-gradient(45deg, #023a60, #f474be);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+/* À PROPOS */
+.about {
+  display: flex;
+  flex-wrap: wrap;        /* Passe à la ligne si trop petit */
+  gap: 40px;
+  padding: 60px 40px;
+  align-items: center;
+  justify-content: center;
+  color: #ff6b6b;
+}
+
+.about img {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;     /* Image ronde */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+  object-fit: cover;      /* Garde un cadrage propre */
+}
+
+.about img:hover {
+  transform: scale(1.05);
+}
+
+.about h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.about p {
+  font-size: 15px;
+  color: #21D4FD;
+}
+
+.about div {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* PORTFOLIO */
+.portfolio {
+  padding: 60px 40px;
+  animation: fadeIn 2.5s ease-in-out;
+}
+
+.portfolio h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Grille responsive pour les projets */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+  cursor: pointer;
+}
+
+.grid-item {
+  background-color: #454444;
+  color: white;
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grid-item:hover {
+  box-shadow: 0 0 15px rgba(78,205,196,0.5);
+  transform: scale(1.05);
+  background: linear-gradient(45deg, #023a60, #f474be);
+}
+
+/* CONTACT */
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Deux colonnes */
+  gap: 3rem;
+  align-items: start;
+  max-width: 2150px;
+  margin: 0 auto;
+  padding: 0 20px;
+  animation: fadeIn 2.5s ease-in-out;
+}
+
+.contact-container1:hover {
+  box-shadow: 0 0 15px rgba(78,205,196,0.5);
+  transform: scale(1.05);
+}
+
+.contact-container2:hover {
+  box-shadow: 0 0 15px rgba(78,205,196,0.5);
+  transform: scale(1.05);
+}
+
+/* Blocs formulaire et infos (style verre dépoli) */
+.contact-form,
+.contact-info {
+  background: #454444;
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 2rem;
+  border: 2px solid rgba(255,255,255,0.1);
+  width: 100%;
+}
+
+.contact-form h2,
+.contact-info h2 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-form:hover,
+.contact-info:hover {
+  background: linear-gradient(45deg, #023a60, #f474be);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(78,205,196,0.5);
+  transition: all 0.3s ease;
+}
+
+/* Groupes de champs du formulaire */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  color: #4ecdc4;        /* Couleur accent turquoise */
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+/* Champs texte et zone de message */
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(255,255,255,0.1); /* Fond semi-transparent */
+  border: 1px solid #4ecdc4;         /* Bordure turquoise */
+  border-radius: 10px;
+  color: #fff;                        /* Texte clair */
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+/* Placeholder plus discret */
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #999;
+}
+
+/* Focus (clic dans le champ) avec accent rouge */
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #ff6b6b;
+  box-shadow: 0 0 10px rgba(255,107,107,0.5);
+}
+
+/* Zone de texte (message) */
+.form-group textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+/* Bouton d’envoi */
+.submit-btn {
+  width: 100%;
+  padding: 1rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  background: linear-gradient(45deg, #023a60, #f474be);
+}
+
+/* Items d’information de contact */
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.contact-item h3 {
+  color: #4ecdc4;     /* Titre accent turquoise */
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.contact-item p {
+  color: #ccc;        /* Texte clair et lisible */
+  margin: 0;
+}
+
+/* TITRE DES PAGES */
+.page-title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4); /* Dégradé rouge → turquoise */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; /* Assure la compatibilité */
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;  /* Centre le contenu du footer */
+  padding: 20px;       /* Espace intérieur */
+  background: #010101;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.footer p {
+  font-size: 1rem;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4); /* Dégradé rouge → turquoise */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* PARCOURS ET FORMATIONS */
+.parcours {
+  padding: 60px 40px;
+  color: #e0e0e0;
+}
+
+.table-parcours {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.colonne-parcours {
+  background-color: #454444;
+  border-radius: 12px;
+  padding: 20px;
+  width: 280px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.colonne-parcours:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(78,205,196,0.4);
+  background: linear-gradient(45deg, #023a60, #f474be);
+}
+
+.colonne-parcours h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.colonne-parcours p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+}
+
+/* COMPÉTENCES & SYNTHÈSE */
+.competences-section {
+  padding: 60px 40px;
+  color: #e0e0e0;
+  text-align: center;
+  animation: fadeIn 2.5s ease-in-out;
+}
+
+.competences-section h1 {
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Conteneur des blocs */
+.competences-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+/* Chaque bloc de compétences */
+.competence {
+  background-color: #454444;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  text-align: left;
+}
+
+.competence:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(78,205,196,0.4);
+  background: linear-gradient(45deg, #023a60, #f474be);
+}
+
+/* Titres des blocs */
+.competence h2 {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.competence h3 {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  margin-bottom: 8px;
+  color: #4ecdc4;
+}
+
+.v1, .s1 {
+  background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.v1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 30px;
+}
+
+.s1 {
+  font-size: 1.6rem;
+  margin-top: 40px;
+}
+
+.backparc {
+  animation: fadeIn 2.5s ease-in-out;
+}
+
+/* 📱 Responsive pour petits écrans (téléphones) */
+@media screen and (max-width: 600px) {
+  header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 0.85rem;
+    padding: 5px;
+  }
+
+  .logo a {
+    font-size: 1rem;
+  }
+
+  .home h1 {
+    font-size: 1.8rem;
+  }
+
+  .home p {
+    font-size: 1.05rem;
+    padding: 0 10px;
+  }
+
+  .veille p {
+  font-size: 1.05rem;
+}
+
+  .btn {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .table-parcours {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .competences-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 📲 Responsive pour tablettes (600px à 1024px) */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px 30px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .nav-links a {
+    font-size: 1rem;
+  }
+
+  .logo a {
+    font-size: 1.5rem;
+  }
+
+  .home h1 {
+    font-size: 2.2rem;
+  }
+
+  .home p {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+
+  .btn {
+    font-size: 1rem;
+    padding: 10px 20px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .table-parcours {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .competences-container {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+/* 🖥️ Responsive pour grands écrans (desktop) */
+@media screen and (min-width: 1025px) {
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px 40px;
+  }
+
+  .nav-links {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .nav-links a {
+    font-size: 1rem;
+  }
+
+  .logo a {
+    font-size: 1.8rem;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .competences-container {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+}

@@ -1,0 +1,205 @@
+
+html, body {
+    height: 100%; /* nécessaire pour le footer collé */
+    margin: 0;
+    padding: 0;
+    background-color: #1c1c1c; /* fond sombre uniforme */
+    font-family: 'Poppins', sans-serif;
+    color: #e0e0e0;
+    font-size: 20px;
+}
+.contenu-global {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* occupe toute la hauteur */
+}
+.entete-projet {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 20px;
+}
+.entete-projet h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4); /* dégradé rouge/turquoise */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+.page-projet {
+    flex: 1; /* prend tout l’espace restant */
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px;
+    background-color: #1c1c1c;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+.page-projet p,
+.page-projet li {
+    font-size: 1.15rem;
+    line-height: 1.8;
+}
+
+.galerie-projet {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.galerie-projet img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+    object-fit: cover;
+}
+
+.galerie-projet img:hover {
+    transform: scale(4.99);
+}
+.galerie-projet2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.galerie-projet2 img {
+    width: 100%;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+    object-fit: cover;
+}
+.galerie-projet2 img:hover {
+    transform: scale(2.5);
+}
+.description-projet {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #ccc; /* texte lisible sur fond sombre */
+    margin-bottom: 30px;
+    text-align: justify;
+}
+.pied-page-projet {
+    text-align: center;
+    padding: 20px;
+    background-color: #010101;
+    color: white;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.pied-page-projet p {
+    font-size: 1rem;
+}
+
+.pied-page-projet a {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.pied-page-projet a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+/* 📱 Téléphones (max 600px) */
+@media screen and (max-width: 600px) {
+    html { 
+    font-size: 18px;
+    }
+    .page-projet p,
+    .page-projet li {
+        font-size: 1.1rem;
+    }
+  .galerie-projet img:hover,
+  .galerie-projet2 img:hover {
+    transform: none;
+  }
+  .galerie-projet img:hover {
+    transform: none;
+  }
+  .galerie-projet2 img:hover {
+    transform: none;
+  }
+  .entete-projet h1 {
+    font-size: 1.4rem;
+    padding: 0 10px;
+  }
+  .page-projet {
+    padding: 30px 20px;
+  }
+  .galerie-projet,
+  .galerie-projet2 {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .description-projet {
+    font-size: 0.95rem;
+    padding: 0 10px;
+  }
+  .pied-page-projet a {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+  }
+  .pied-page-projet p {
+    font-size: 0.8rem;
+  }
+}
+/* 📲 Tablettes (601px à 1024px) */
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  .galerie-projet img:hover,
+  .galerie-projet2 img:hover {
+    transform: none;
+  }
+  .entete-projet h1 {
+    font-size: 1.8rem;
+    padding: 0 20px;
+  }
+  .page-projet {
+    padding: 60px 40px;
+  }
+  .galerie-projet,
+  .galerie-projet2 {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .description-projet {
+    font-size: 1rem;
+    padding: 0 20px;
+  }
+  .pied-page-projet a {
+    font-size: 0.95rem;
+    padding: 10px 15px;
+  }
+  .pied-page-projet p {
+    font-size: 0.9rem;
+  }
+}
+/* 🖥️ Ordinateurs (min 1025px) */
+@media screen and (min-width: 1025px) {
+  .entete-projet h1 {
+    font-size: 2rem;
+  }
+  .page-projet {
+    padding: 120px;
+  }
+  .galerie-projet,
+  .galerie-projet2 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+  .description-projet {
+    font-size: 1rem;
+  }
+  .pied-page-projet a {
+    font-size: 1rem;
+  }
+  .pied-page-projet p {
+    font-size: 1rem;
+  }
+}

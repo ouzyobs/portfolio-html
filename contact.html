@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Me contacter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <header>
+    <div class="logo"><a href="portfolio.html">Mon portfolio</a></div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="portfolio.html">Accueil</a></li>
+        <li><a href="Parcours.html">A propos/parcours</a></li>
+        <li><a href="Projet.html">Projets</a></li>
+        <li><a href="veilletechno.html">Veille Technologique</a></li>
+        <li><a href="Competences.html">Compétences/Synthèse</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-title">Contact</h1>
+    <div class="contact-container">
+      <div class="contact-form">
+        <h2>Formulaire de Contact</h2>
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" name="nom" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+
+          <div class="form-group">
+            <label for="telephone">Téléphone</label>
+            <input type="tel" id="telephone" name="telephone">
+          </div>
+
+          <div class="form-group">
+            <label for="sujet">Sujet</label>
+            <input type="text" id="sujet" name="sujet" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder="Veuillez nous faire part de votre demande..."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">Envoyer le message</button>
+        </form>
+      </div>
+
+      <div class="contact-info">
+        <h2>Informations de Contact</h2>
+
+        <div class="contact-item">
+          <h3>📍 Adresse</h3>
+          <p>Île-de-France, France</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>📞 Téléphone</h3>
+          <p>+33 07 43 65 16 46</p>
+        </div>
+
+        <div class="contact-item">
+          <h3>📧 Adresse E-mail</h3>
+          <p>pogueyembengue@gmail.com</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy;2025 Portfolio PAPE OUSMANE MBENGUE. Tous droits réservés.</p>
+  </footer>
+</body>
+</html>
